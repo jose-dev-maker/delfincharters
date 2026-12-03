@@ -356,7 +356,7 @@ const diveWorld = $('[data-dive-world]');
 const diveIntro = $('[data-dive-intro]');
 const diveEnd = $('[data-dive-end]');
 if (dive && !reduce) dive.classList.add('is-3d');
-const SPACING = 620;
+const SPACING = 520; // depth between gallery photos; matches calc(var(--z) * -520px) in styles.css
 const FLATS = [63, 208, 200];
 const ABYSS = [6, 32, 51];
 
@@ -454,7 +454,8 @@ function frame() {
       const show = smooth(0.07, 0.13, d);
       shots.forEach((s, i) => {
         const z = -i * SPACING + T;
-        const o = show * smooth(-3600, -2300, z) * (1 - smooth(240, 520, z));
+        // on a phone the photos are wider, so fewer far ones fade in at once
+        const o = show * (phone.matches ? smooth(-2700, -1700, z) : smooth(-3600, -2300, z)) * (1 - smooth(240, 520, z));
         s.style.opacity = o.toFixed(3);
         s.style.visibility = o < 0.01 ? 'hidden' : 'visible';
       });
